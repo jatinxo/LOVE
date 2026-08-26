@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anchal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Allura&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine-deep: #2B0810;
+    --wine: #4A1220;
+    --rose: #E85D75;
+    --rose-soft: #F4A6B8;
+    --blush: #F7D8DE;
+    --gold: #E3A73A;
+    --cream: #FBEDE9;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background: var(--wine-deep);
+    color: var(--cream);
+    font-family: 'Work Sans', sans-serif;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+
+  .lights{ position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.55; }
+  .lights span{
+    position:absolute; width:3px; height:3px; border-radius:50%;
+    background: var(--rose-soft); box-shadow: 0 0 6px 2px var(--rose-soft);
+    animation: twinkle 3.5s ease-in-out infinite;
+  }
+  @keyframes twinkle{ 0%,100%{ opacity:0.15; } 50%{ opacity:0.9; } }
+
+  #confetti-canvas{ position:fixed; inset:0; pointer-events:none; z-index:60; display:none; }
+
+  section{ position:relative; z-index:1; padding: 90px 24px; max-width:720px; margin:0 auto; text-align:center; }
+
+  .thread-divider{ width:100%; max-width:340px; margin: 36px auto; height:24px; }
+  .thread-divider svg{ width:100%; height:100%; }
+
+  /* HERO */
+  .hero{ min-height:92vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-top:60px; }
+  .heart-icon{ width:64px; height:64px; margin-bottom: 22px; animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.12);} }
+  .eyebrow{ letter-spacing:0.3em; font-size:12px; text-transform:uppercase; color: var(--rose-soft); margin-bottom:18px; }
+  .hero h1{ font-family:'Cormorant Garamond', serif; font-weight:600; font-size: clamp(38px,7vw,58px); line-height:1.1; color: var(--cream); }
+  .partner-name{
+    font-family:'Allura', cursive; font-size: clamp(56px, 11vw, 96px); color: var(--rose);
+    display:block; margin: 10px 0 6px; line-height:1;
+  }
+  .hero p.tag{ margin-top:26px; font-size:16px; color: var(--rose-soft); font-weight:300; }
+  .scroll-hint{ margin-top:60px; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color: var(--rose-soft); opacity:0.7; }
+  .scroll-hint::after{ content:"↓"; display:block; margin-top:8px; animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(6px);} }
+
+  /* COUNTER */
+  .counter-label{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size: clamp(20px,3vw,24px); color: var(--rose-soft); margin-bottom:24px; }
+  .counter-number{ font-family:'Cormorant Garamond', serif; font-weight:600; font-size: clamp(56px,12vw,110px); color: var(--rose); line-height:1; }
+  .counter-sub{ margin-top:12px; font-size:13px; letter-spacing:0.15em; text-transform:uppercase; color: var(--blush); }
+
+  /* MESSAGE */
+  .msg-title{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size: clamp(26px,4vw,34px); color: var(--rose-soft); margin-bottom: 40px; }
+  .envelope{
+    width:100%; max-width:360px; margin:0 auto; aspect-ratio: 3/2; background: var(--wine);
+    border:1px solid rgba(232,93,117,0.4); border-radius:10px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; position:relative; transition: transform 0.3s ease;
+  }
+  .envelope:hover{ transform: translateY(-4px); }
+  .envelope::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:60%;
+    background: linear-gradient(135deg, var(--wine) 49%, transparent 50%) 0 0/50% 100% no-repeat,
+                linear-gradient(-135deg, var(--wine) 49%, transparent 50%) 100% 0/50% 100% no-repeat;
+    border-bottom: 1px solid rgba(232,93,117,0.3);
+  }
+  .envelope span{ position:relative; z-index:2; font-family:'Cormorant Garamond', serif; font-style:italic; font-size:18px; color: var(--rose); text-decoration:underline; text-underline-offset:6px; }
+  .letter{ display:none; text-align:left; margin-top:36px; font-family:'Cormorant Garamond', serif; font-size: clamp(19px,2.6vw,23px); line-height:1.9; color: var(--cream); }
+  .letter.open{ display:block; animation: fadeIn 0.8s ease; }
+  @keyframes fadeIn{ from{ opacity:0; transform:translateY(12px);} to{ opacity:1; transform:translateY(0);} }
+  .letter p{ margin-bottom: 22px; }
+  .signoff{ margin-top:30px; font-family:'Allura', cursive; font-size:32px; color: var(--rose); }
+  .tie-heart{ display:none; width:52px; height:52px; margin: 22px auto 0; }
+  .tie-heart.show{ display:block; animation: tieIn 0.9s ease; }
+  @keyframes tieIn{ 0%{ transform: scale(0) rotate(-30deg); opacity:0;} 60%{ transform: scale(1.15) rotate(8deg); opacity:1;} 100%{ transform: scale(1) rotate(0deg); } }
+
+  /* GALLERY */
+  .gallery-title{ font-family:'Cormorant Garamond', serif; font-size: clamp(26px,4vw,34px); margin-bottom:8px; }
+  .gallery-sub{ color: var(--rose-soft); font-size:14px; margin-bottom:40px; }
+  .grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:12px; }
+  .grid img{ width:100%; aspect-ratio:1; object-fit:cover; border-radius:6px; cursor:pointer; border: 1px solid rgba(232,93,117,0.25); transition: transform 0.25s ease; }
+  .grid img:hover{ transform: scale(1.04); }
+  @media (max-width:520px){ .grid{ grid-template-columns: repeat(2,1fr); } }
+  .lightbox{ display:none; position:fixed; inset:0; background:rgba(20,4,7,0.92); z-index:50; align-items:center; justify-content:center; padding:24px; cursor:zoom-out; }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:100%; max-height:88vh; border-radius:8px; }
+
+  /* TIMELINE */
+  .timeline-title{ font-family:'Cormorant Garamond', serif; font-size: clamp(26px,4vw,34px); margin-bottom:8px; }
+  .timeline-sub{ color: var(--rose-soft); font-size:14px; margin-bottom:44px; }
+  .timeline{ text-align:left; position:relative; padding-left:28px; }
+  .timeline::before{ content:""; position:absolute; left:6px; top:6px; bottom:6px; width:1px; background: rgba(232,93,117,0.35); }
+  .timeline-item{ position:relative; margin-bottom:34px; }
+  .timeline-item::before{ content:""; position:absolute; left:-28px; top:4px; width:11px; height:11px; border-radius:50%; background: var(--rose); box-shadow: 0 0 0 4px rgba(232,93,117,0.2); }
+  .timeline-date{ font-size:12px; letter-spacing:0.15em; text-transform:uppercase; color: var(--gold); margin-bottom:6px; }
+  .timeline-item h4{ font-family:'Cormorant Garamond', serif; font-size:21px; font-weight:600; margin-bottom:6px; }
+  .timeline-item p{ font-size:14px; color: var(--blush); line-height:1.6; }
+
+  /* SONG */
+  .song-box{ background: var(--wine); border:1px solid rgba(232,93,117,0.35); border-radius:14px; padding: 28px 24px; max-width:420px; margin:0 auto; }
+  .song-box p.label{ font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:var(--rose-soft); margin-bottom:10px;}
+  .song-box p.title{ font-family:'Cormorant Garamond', serif; font-size:22px; font-style:italic; margin-bottom:18px; }
+  .song-link{ display:inline-block; padding:12px 28px; border:1px solid var(--rose); border-radius:30px; color: var(--rose); text-decoration:none; font-size:14px; letter-spacing:0.05em; transition: background 0.25s ease, color 0.25s ease; }
+  .song-link:hover{ background: var(--rose); color: var(--wine-deep); }
+
+  /* QUIZ */
+  .quiz-title{ font-family:'Cormorant Garamond', serif; font-size: clamp(26px,4vw,34px); margin-bottom:8px; }
+  .quiz-sub{ color: var(--rose-soft); font-size:14px; margin-bottom:36px; }
+  .quiz-card{ background: var(--wine); border:1px solid rgba(232,93,117,0.3); border-radius:14px; padding:28px 24px; text-align:left; margin-bottom:18px; display:none; }
+  .quiz-card.active{ display:block; }
+  .quiz-card h3{ font-family:'Cormorant Garamond', serif; font-weight:500; font-size:21px; margin-bottom:20px; }
+  .opt{ display:block; width:100%; text-align:left; background:transparent; color:var(--cream); border:1px solid rgba(251,237,233,0.25); border-radius:8px; padding:12px 16px; margin-bottom:10px; font-family:'Work Sans',sans-serif; font-size:15px; cursor:pointer; transition: border-color 0.2s ease, background 0.2s ease; }
+  .opt:hover{ border-color: var(--rose); }
+  .opt.correct{ border-color:#7CB88F; background:rgba(124,184,143,0.12); }
+  .opt.wrong{ border-color: #C1272D; background:rgba(193,39,45,0.12); }
+  .quiz-result{ display:none; font-family:'Cormorant Garamond', serif; font-style:italic; font-size:22px; color: var(--rose-soft); margin-top:10px; }
+  .quiz-result.show{ display:block; }
+
+  /* GIFT BOX */
+  .gift-title{ font-family:'Cormorant Garamond', serif; font-size: clamp(26px,4vw,34px); margin-bottom:8px; }
+  .gift-sub{ color: var(--rose-soft); font-size:14px; margin-bottom:36px; }
+  .gift-grid{ display:grid; grid-template-columns: repeat(2,1fr); gap:16px; max-width:320px; margin:0 auto; }
+  .gift-box{ aspect-ratio:1; background: var(--wine); border:1px solid rgba(232,93,117,0.35); border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:34px; cursor:pointer; transition: transform 0.2s ease, border-color 0.2s ease; }
+  .gift-box:hover{ transform: translateY(-3px); }
+  .gift-box.correct{ border-color:#7CB88F; background:rgba(124,184,143,0.12); animation: pop 0.4s ease; }
+  .gift-box.wrong{ border-color: #C1272D; animation: shake 0.4s ease; opacity:0.5; cursor:default; }
+  @keyframes pop{ 0%{ transform:scale(1);} 50%{ transform:scale(1.12);} 100%{ transform:scale(1);} }
+  @keyframes shake{ 0%,100%{ transform:translateX(0);} 25%{ transform:translateX(-6px);} 75%{ transform:translateX(6px);} }
+  .gift-result{ margin-top:22px; font-family:'Cormorant Garamond', serif; font-style:italic; font-size:20px; color: var(--rose-soft); min-height:28px; }
+
+  /* PUZZLE */
+  .puzzle-title{ font-family:'Cormorant Garamond', serif; font-size: clamp(26px,4vw,34px); margin-bottom:8px; }
+  .puzzle-sub{ color: var(--rose-soft); font-size:14px; margin-bottom:32px; }
+  .puzzle-board{ display:grid; grid-template-columns: repeat(3,1fr); gap:4px; max-width:330px; aspect-ratio:1; margin:0 auto; background: var(--wine); padding:4px; border-radius:8px; border:1px solid rgba(232,93,117,0.3); }
+  .tile{ background-size:300% 300%; border-radius:4px; cursor:grab; outline: 2px solid transparent; outline-offset:-2px; transition: outline 0.15s ease; }
+  .tile.selected{ outline: 3px solid var(--rose); }
+  .puzzle-info{ margin-top:18px; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color: var(--rose-soft); }
+  .puzzle-result{ margin-top:16px; font-family:'Cormorant Garamond', serif; font-style:italic; font-size:20px; color: var(--rose-soft); min-height:28px; }
+  .next-btn{ margin-top:16px; background:none; border:1px solid var(--rose); color:var(--rose); padding:9px 20px; border-radius:24px; cursor:pointer; font-size:13px; letter-spacing:0.05em; }
+
+  /* FOOTER */
+  .footer{ padding: 70px 24px 100px; text-align:center; }
+  .footer .forever{ font-family:'Allura', cursive; font-size: clamp(38px,7vw,54px); color: var(--rose); margin-bottom:14px; }
+  .footer .from{ letter-spacing:0.25em; font-size:12px; text-transform:uppercase; color: var(--rose-soft); }
+  .heart-icon.small{ width:40px; height:40px; margin-top:34px; opacity:0.85; }
+</style>
+</head>
+<body>
+
+<div class="lights" id="lights"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  
+<svg class="heart-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M50 85 C20 65, 5 45, 5 28 C5 13, 17 3, 30 3 C40 3, 47 9, 50 16 C53 9, 60 3, 70 3 C83 3, 95 13, 95 28 C95 45, 80 65, 50 85 Z" fill="#E85D75" stroke="#F4A6B8" stroke-width="2"/>
+</svg>
+
+  <p class="eyebrow">Just because</p>
+  <h1>Hey,<span class="partner-name">Anchal</span></h1>
+  <p class="tag">I made something just for you… 🤍</p>
+  <p class="scroll-hint">Scroll down</p>
+</section>
+
+<!-- COUNTER -->
+<section id="counter">
+  <p class="counter-label">We've been us for</p>
+  <div class="counter-number" id="days-counter">0</div>
+  <p class="counter-sub">days and counting</p>
+</section>
+
+<div class="thread-divider">
+<svg viewBox="0 0 340 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 12 Q 85 -6, 170 12 T 340 12" stroke="#E85D75" stroke-width="1.5" fill="none" opacity="0.6"/>
+</svg>
+</div>
+
+<!-- MESSAGE -->
+<section id="message">
+  <p class="msg-title">A little something, just for you</p>
+  <div class="envelope" id="envelope" onclick="openLetter()">
+    <span>Tap to open</span>
+  </div>
+  <div class="letter" id="letter">
+        <p>No reason, no occasion — just wanted you to know how much you mean to me.</p>
+    <p>Every day with you feels like the easiest, happiest choice I keep making.</p>
+    <p>Thank you for being exactly who you are.</p>
+    <p class="signoff">— Jatin</p>
+    <div class="tie-heart" id="tie-heart">
+<svg class="heart-icon small" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M50 85 C20 65, 5 45, 5 28 C5 13, 17 3, 30 3 C40 3, 47 9, 50 16 C53 9, 60 3, 70 3 C83 3, 95 13, 95 28 C95 45, 80 65, 50 85 Z" fill="#E85D75" stroke="#F4A6B8" stroke-width="2"/>
+</svg>
+</div>
+  </div>
+</section>
+
+<div class="thread-divider">
+<svg viewBox="0 0 340 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 12 Q 85 -6, 170 12 T 340 12" stroke="#E85D75" stroke-width="1.5" fill="none" opacity="0.6"/>
+</svg>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <p class="gallery-title">Our Favorite Moments</p>
+  <p class="gallery-sub">tap a photo to see it bigger</p>
+  <div class="grid">
+    <img src="photos/1.jpeg" alt="memory" onclick="openLightbox('photos/1.jpeg')">
+    <img src="photos/2.JPG" alt="memory" onclick="openLightbox('photos/2.JPG')">
+    <img src="photos/3.JPG" alt="memory" onclick="openLightbox('photos/3.JPG')">
+    <img src="photos/4.JPG" alt="memory" onclick="openLightbox('photos/4.JPG')">
+    <img src="photos/5.jpeg" alt="memory" onclick="openLightbox('photos/5.jpeg')">
+    <img src="photos/6.jpeg" alt="memory" onclick="openLightbox('photos/6.jpeg')">
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightbox-img" src="" alt="memory">
+</div>
+
+<div class="thread-divider">
+<svg viewBox="0 0 340 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 12 Q 85 -6, 170 12 T 340 12" stroke="#E85D75" stroke-width="1.5" fill="none" opacity="0.6"/>
+</svg>
+</div>
+
+<!-- TIMELINE -->
+<section id="timeline-section">
+  <p class="timeline-title">Our Story So Far</p>
+  <p class="timeline-sub">a few moments worth remembering</p>
+  <div class="timeline">
+        <div class="timeline-item">
+      <p class="timeline-date">27 Jan 2022</p>
+      <h4>The day we Chat First With'congratulations'</h4>
+      <p>Mei yaar dekho wait to kr rha tha ki tum reply kro kro or you did it.</p>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-date">24 May 2022</p>
+      <h4>Our first Call</h4>
+      <p>yaad hai jab peheli call thi kitni sweet awaj lagri thi aapki esa lagra tha voice change krke baat krhe ho but i was wrong anyways i love you so much.</p>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-date">23 Oct 2022</p>
+      <h4>Our first KISS</h4>
+      <p>You remember jab hum dandiya nights chale the JB and we kissed There on cheecks I cant forget that precious moments</p>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-date">24 May 2022</p>
+      <h4>Our first Call</h4>
+      <p>yaad hai jab peheli call thi kitni sweet awaj lagri thi aapki esa lagra tha voice change krke baat krhe ho but i was wrong anyways i love you so much.</p>
+    </div>
+    <div class="timeline-item">
+      <p class="timeline-date">Today</p>
+      <h4>Still choosing you</h4>
+      <p>And I'd choose you all over again. I LOVE YOU SO MUCH MY BABY GIRL</p>
+    </div>
+  </div>
+</section>
+
+<div class="thread-divider">
+<svg viewBox="0 0 340 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 12 Q 85 -6, 170 12 T 340 12" stroke="#E85D75" stroke-width="1.5" fill="none" opacity="0.6"/>
+</svg>
+</div>
+
+<!-- SONG -->
+<section id="song">
+  <div class="song-box">
+    <p class="label">This song reminds me of you</p>
+    <p class="title">This is For You</p>
+    <a class="song-link" href="https://youtube.com/shorts/kCrNXJ74Xa0?si=skITo28nkADdH04Y" target="_blank" rel="noopener">▶ Play it</a>
+  </div>
+</section>
+
+<div class="thread-divider">
+<svg viewBox="0 0 340 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 12 Q 85 -6, 170 12 T 340 12" stroke="#E85D75" stroke-width="1.5" fill="none" opacity="0.6"/>
+</svg>
+</div>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <p class="quiz-title">How Well Do You Know Me?</p>
+  <p class="quiz-sub">a few fun questions, just for laughs</p>
+  <div id="quiz-container"></div>
+  <p class="quiz-result" id="quiz-result"></p>
+</section>
+
+<div class="thread-divider">
+<svg viewBox="0 0 340 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 12 Q 85 -6, 170 12 T 340 12" stroke="#E85D75" stroke-width="1.5" fill="none" opacity="0.6"/>
+</svg>
+</div>
+
+<!-- GIFT BOX GAME -->
+<section id="giftgame">
+  <p class="gift-title">Pick the Right Gift Box</p>
+  <p class="gift-sub">One box has a little surprise for you!</p>
+  <div class="gift-grid" id="gift-grid"></div>
+  <p class="gift-result" id="gift-result"></p>
+</section>
+
+<div class="thread-divider">
+<svg viewBox="0 0 340 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 12 Q 85 -6, 170 12 T 340 12" stroke="#E85D75" stroke-width="1.5" fill="none" opacity="0.6"/>
+</svg>
+</div>
+
+<!-- PUZZLE -->
+<section id="puzzle">
+  <p class="puzzle-title">Memory Puzzle</p>
+  <p class="puzzle-sub">Drag a piece onto another to swap them</p>
+  <div class="puzzle-board" id="puzzle-board"></div>
+  <p class="puzzle-info">Moves: <span id="moves">0</span></p>
+  <button class="next-btn" onclick="setupPuzzle()">Shuffle again</button>
+  <p class="puzzle-result" id="puzzle-result"></p>
+</section>
+
+<!-- FOOTER -->
+<section class="footer">
+  <p class="forever">Yours, always</p>
+  <p class="from">— Jatin</p>
+  
+<svg class="heart-icon small" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M50 85 C20 65, 5 45, 5 28 C5 13, 17 3, 30 3 C40 3, 47 9, 50 16 C53 9, 60 3, 70 3 C83 3, 95 13, 95 28 C95 45, 80 65, 50 85 Z" fill="#E85D75" stroke="#F4A6B8" stroke-width="2"/>
+</svg>
+
+</section>
+
+<script>
+  // ambient lights
+  const lights = document.getElementById('lights');
+  for(let i=0;i<40;i++){
+    const s = document.createElement('span');
+    s.style.left = Math.random()*100+'vw';
+    s.style.top = Math.random()*100+'vh';
+    s.style.animationDelay = (Math.random()*3.5)+'s';
+    lights.appendChild(s);
+  }
+
+  // DAYS COUNTER
+  const startDate = new Date("2022-01-27");
+  function updateCounter(){
+    const now = new Date();
+    const diffMs = now - startDate;
+    const days = Math.max(0, Math.floor(diffMs / (1000*60*60*24)));
+    document.getElementById('days-counter').innerText = days.toLocaleString();
+  }
+  updateCounter();
+
+  function openLetter(){
+    document.getElementById('letter').classList.add('open');
+    document.getElementById('envelope').style.display='none';
+    document.getElementById('tie-heart').classList.add('show');
+    burstConfetti();
+  }
+
+  function openLightbox(src){
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox(){
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  // CONFETTI
+  function burstConfetti(){
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    canvas.style.display = 'block';
+    const colors = ['#E85D75','#F4A6B8','#E3A73A','#F7D8DE'];
+    const particles = Array.from({length: 90}).map(() => ({
+      x: canvas.width / 2, y: canvas.height / 3,
+      vx: (Math.random() - 0.5) * 14, vy: (Math.random() - 1.6) * 12,
+      size: Math.random() * 6 + 4, color: colors[Math.floor(Math.random() * colors.length)],
+      rotation: Math.random() * 360, spin: (Math.random() - 0.5) * 12
+    }));
+    let frame = 0;
+    function animate(){
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.vy += 0.28; p.x += p.vx; p.y += p.vy; p.rotation += p.spin;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rotation * Math.PI / 180);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        ctx.restore();
+      });
+      frame++;
+      if(frame < 130){ requestAnimationFrame(animate); } else { canvas.style.display = 'none'; }
+    }
+    animate();
+  }
+
+  // QUIZ
+  const quizData = [{"question": "Where was our first date?", "options": ["MCD", "Movie theatre", "Park"], "answer_index": 0}, {"question": "What do I always order when we eat out?", "options": ["Pizza", "Biryani", "Pasta"], "answer_index": 0}, {"question": "Most Favouraite Thing After Reaching College", "options": ["Study", "Bunk", "Potty"], "answer_index": 2}];
+  let qIndex = 0;
+  let score = 0;
+  function renderQuiz(){
+    const container = document.getElementById('quiz-container');
+    container.innerHTML = '';
+    if(qIndex >= quizData.length){
+      document.getElementById('quiz-result').classList.add('show');
+      document.getElementById('quiz-result').innerText = `You got ${score} out of ${quizData.length} — ${score===quizData.length ? "you know me perfectly! 🤍" : "close enough, love you anyway! 🤍"}`;
+      return;
+    }
+    const q = quizData[qIndex];
+    const card = document.createElement('div');
+    card.className = 'quiz-card active';
+    let optsHtml = q.options.map((opt,i)=>`<button class="opt" onclick="answer(${i})">${opt}</button>`).join('');
+    card.innerHTML = `<h3>${q.question}</h3>${optsHtml}`;
+    container.appendChild(card);
+  }
+  function answer(i){
+    const buttons = document.querySelectorAll('.opt');
+    const q = quizData[qIndex];
+    buttons.forEach((b,idx)=>{
+      b.disabled = true;
+      if(idx === q.answer_index) b.classList.add('correct');
+      else if(idx === i) b.classList.add('wrong');
+    });
+    if(i === q.answer_index) score++;
+    setTimeout(()=>{ qIndex++; renderQuiz(); }, 900);
+  }
+  renderQuiz();
+
+  // GIFT BOX GAME
+  const giftMessage = "You found it! I love you more than words can say \ud83e\udd0d";
+  let correctBox = Math.floor(Math.random() * 4);
+  function renderGiftGame(){
+    const grid = document.getElementById('gift-grid');
+    const result = document.getElementById('gift-result');
+    result.innerText = '';
+    grid.innerHTML = '';
+    for(let i = 0; i < 4; i++){
+      const box = document.createElement('div');
+      box.className = 'gift-box';
+      box.innerText = '🎁';
+      box.onclick = () => pickBox(i, box);
+      grid.appendChild(box);
+    }
+  }
+  function pickBox(i, el){
+    document.querySelectorAll('.gift-box').forEach(b => b.onclick = null);
+    const result = document.getElementById('gift-result');
+    if(i === correctBox){
+      el.classList.add('correct');
+      result.innerText = giftMessage;
+      burstConfetti();
+    } else {
+      el.classList.add('wrong');
+      result.innerText = 'Oops! Not this one — try again 💛';
+      setTimeout(() => { correctBox = Math.floor(Math.random() * 4); renderGiftGame(); }, 1300);
+    }
+  }
+  renderGiftGame();
+
+  // PUZZLE
+  const puzzlePhoto = "photos/4.JPG";
+  const PUZZLE_SIZE = 3;
+  let puzzleTiles = [];
+  let puzzleSelected = null;
+  let puzzleMoves = 0;
+  function tilePosition(value){
+    const row = Math.floor(value / PUZZLE_SIZE);
+    const col = value % PUZZLE_SIZE;
+    const step = 100 / (PUZZLE_SIZE - 1);
+    return `${col * step}% ${row * step}%`;
+  }
+  function setupPuzzle(){
+    puzzleTiles = [...Array(PUZZLE_SIZE * PUZZLE_SIZE).keys()];
+    do {
+      for(let i = puzzleTiles.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [puzzleTiles[i], puzzleTiles[j]] = [puzzleTiles[j], puzzleTiles[i]];
+      }
+    } while(puzzleTiles.every((v, i) => v === i));
+    puzzleMoves = 0;
+    puzzleSelected = null;
+    document.getElementById('puzzle-result').innerText = '';
+    renderPuzzle();
+  }
+  function renderPuzzle(){
+    const board = document.getElementById('puzzle-board');
+    board.innerHTML = '';
+    puzzleTiles.forEach((value, pos) => {
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      tile.style.backgroundImage = `url('${puzzlePhoto}')`;
+      tile.style.backgroundPosition = tilePosition(value);
+      tile.draggable = true;
+      tile.dataset.pos = pos;
+      tile.addEventListener('click', () => handlePuzzleClick(pos));
+      tile.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', pos));
+      tile.addEventListener('dragover', e => e.preventDefault());
+      tile.addEventListener('drop', e => {
+        e.preventDefault();
+        const from = parseInt(e.dataTransfer.getData('text/plain'));
+        swapPuzzleTiles(from, pos);
+      });
+      board.appendChild(tile);
+    });
+    document.getElementById('moves').innerText = puzzleMoves;
+  }
+  function handlePuzzleClick(pos){
+    if(puzzleSelected === null){
+      puzzleSelected = pos;
+      document.querySelectorAll('.tile')[pos].classList.add('selected');
+    } else {
+      swapPuzzleTiles(puzzleSelected, pos);
+      puzzleSelected = null;
+    }
+  }
+  function swapPuzzleTiles(a, b){
+    if(a === b) return;
+    [puzzleTiles[a], puzzleTiles[b]] = [puzzleTiles[b], puzzleTiles[a]];
+    puzzleMoves++;
+    renderPuzzle();
+    if(puzzleTiles.every((v, i) => v === i)){
+      document.getElementById('puzzle-result').innerText = `Solved in ${puzzleMoves} moves! 🤍`;
+      burstConfetti();
+    }
+  }
+  setupPuzzle();
+</script>
+
+</body>
+</html>
